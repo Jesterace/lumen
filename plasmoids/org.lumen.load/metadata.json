@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "Jesterace" }],
+        "Category": "System Information",
+        "Description": "Processor graph with memory and disk bars",
+        "Icon": "utilities-system-monitor",
+        "Id": "org.lumen.load",
+        "Name": "Lumen System Load",
+        "Version": "0.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

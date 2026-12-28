@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/LayoutTemplate",
+    "KPlugin": {
+        "Authors": [{ "Name": "Jesterace" }],
+        "Description": "Side panel with launchers, system load and workspaces",
+        "EnabledByDefault": true,
+        "Id": "org.lumen.shelf",
+        "Name": "Lumen Shelf",
+        "Version": "0.1"
+    },
+    "X-Plasma-ContainmentCategories": ["panel"],
+    "X-Plasma-Shell": "plasmashell"
+}

@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/LayoutTemplate",
+    "KPlugin": {
+        "Authors": [{ "Name": "Jesterace" }],
+        "Description": "Bottom panel with Launch menu, windows, tray and clock",
+        "EnabledByDefault": true,
+        "Id": "org.lumen.taskbar",
+        "Name": "Lumen Taskbar",
+        "Version": "0.1"
+    },
+    "X-Plasma-ContainmentCategories": ["panel"],
+    "X-Plasma-Shell": "plasmashell"
+}

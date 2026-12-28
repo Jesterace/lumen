@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "Jesterace" }],
+        "Category": "Windows and Tasks",
+        "Description": "Buttons to switch virtual desktops",
+        "Icon": "user-desktop",
+        "Id": "org.lumen.workspaces",
+        "Name": "Lumen Workspaces",
+        "Version": "0.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

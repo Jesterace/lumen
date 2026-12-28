@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Jesterace"
+            }
+        ],
+        "Category": "",
+        "Description": "Soft bevelled blue-grey panels",
+        "EnabledByDefault": true,
+        "Id": "Lumen",
+        "Name": "Lumen",
+        "Version": "0.1"
+    },
+    "X-Plasma-API": "5.0"
+}

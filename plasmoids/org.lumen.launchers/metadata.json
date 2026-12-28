@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "Jesterace" }],
+        "Category": "Application Launchers",
+        "Description": "A titled list of apps for the Lumen Shelf",
+        "Icon": "applications-all",
+        "Id": "org.lumen.launchers",
+        "Name": "Lumen Launchers",
+        "Version": "0.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

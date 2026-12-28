@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "Jesterace" }],
+        "Category": "Date and Time",
+        "Description": "Date and time in a sunken box, with a calendar",
+        "Icon": "clock",
+        "Id": "org.lumen.clock",
+        "Name": "Lumen Clock",
+        "Version": "0.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

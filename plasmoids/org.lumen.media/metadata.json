@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "Jesterace" }],
+        "Category": "Multimedia",
+        "Description": "Shows and controls what is playing",
+        "Icon": "applications-multimedia",
+        "Id": "org.lumen.media",
+        "Name": "Lumen Media",
+        "Version": "0.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
