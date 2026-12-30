@@ -162,7 +162,7 @@ BREEZE = [(f'breeze/{c}/{s}', s, a, b, x, t) for c, x, sizes in (
 ) for s, a, b, t in ((z[0], z[1], z[2], 'Scalable') if len(z) == 3 else (z[0], z[0], z[0], 'Fixed') for z in sizes)]
 (T / 'index.theme').write_text("""[Icon Theme]
 Name=Lumen
-Comment=Yellow folders, white pages and coloured app tiles
+Comment=Blue folders, white pages and coloured app tiles
 Inherits=breeze,hicolor
 Example=folder
 FollowsColorScheme=false

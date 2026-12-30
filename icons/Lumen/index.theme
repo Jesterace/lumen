@@ -1,6 +1,6 @@
 [Icon Theme]
 Name=Lumen
-Comment=Yellow folders, white pages and coloured app tiles
+Comment=Blue folders, white pages and coloured app tiles
 Inherits=breeze,hicolor
 Example=folder
 FollowsColorScheme=false
