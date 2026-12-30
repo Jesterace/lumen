@@ -86,7 +86,9 @@ KCM.ScrollViewKCM {
                     spacing: Kirigami.Units.smallSpacing
 
                     Kirigami.ListItemDragHandle {
-                        text: ""   // some styles would draw it over the handle
+                        id: handle
+                        // newer versions draw a text over the handle in some styles; older ones have no such setting
+                        Component.onCompleted: if (handle.text !== undefined) handle.text = ""
                         Accessible.name: "Reorder"
                         listItem: item
                         listView: view

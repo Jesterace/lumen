@@ -7,6 +7,7 @@ import io, json, pathlib, re, sys, tarfile, zipfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT.parent / 'lumen-store' / 'upload'
 VERSION = '1.0'
+NEWER = {'org.lumen.launchers': '1.1'}   # widgets updated since then
 WEB = 'https://github.com/Jesterace/lumen'
 INFO = {'License': 'GPL-3.0-or-later', 'Website': WEB, 'Version': VERSION}
 OUT.mkdir(parents=True, exist_ok=True)
@@ -15,7 +16,7 @@ SKIP = {'__pycache__', '.directory'}
 def plain(info):   # no user names from this computer inside the archives
     info.uid = info.gid = 0; info.uname = info.gname = ''; return info
 def with_info(text):
-    d = json.loads(text); d.setdefault('KPlugin', {}).update(INFO); return json.dumps(d, indent=4) + '\n'
+    d = json.loads(text); p = d.setdefault('KPlugin', {}); p.update(INFO); p['Version'] = NEWER.get(p.get('Id'), VERSION); return json.dumps(d, indent=4) + '\n'
 def tar(name, folder, top, extra=()):
     """extra: (path in archive, bytes) or (path in archive, link target as text)"""
     with tarfile.open(OUT / name, 'w:gz') as t:

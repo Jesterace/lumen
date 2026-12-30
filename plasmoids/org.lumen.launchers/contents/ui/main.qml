@@ -14,6 +14,7 @@ PlasmoidItem {
     readonly property var entries: Entries.read(Plasmoid.configuration.entries, Plasmoid.configuration.title, Plasmoid.configuration.launchers)
     property int clickedIndex: -1
     property string clickedName: ""
+    property double clickedAt: 0
 
     function save(list) { Plasmoid.configuration.entries = Entries.write(list) }
 
@@ -59,7 +60,8 @@ PlasmoidItem {
         MouseArea {
             anchors.fill: parent
             acceptedButtons: Qt.RightButton
-            onPressed: event => { root.clickedName = ""; event.accepted = false }
+            // A right-click on an app also lands here, just after the app has noted its name.
+            onPressed: event => { if (Date.now() - root.clickedAt > 100) root.clickedName = ""; event.accepted = false }
         }
 
         ColumnLayout {
@@ -131,6 +133,7 @@ PlasmoidItem {
                                     if (event.button === Qt.RightButton) {
                                         root.clickedIndex = slot.index
                                         root.clickedName = row.label
+                                        root.clickedAt = Date.now()
                                         event.accepted = false
                                     }
                                 }
