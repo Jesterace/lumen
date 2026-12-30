@@ -17,4 +17,9 @@ cp -r kvantum/Lumen "$CONF/Kvantum/"
 mkdir -p "$DATA/icons"
 rm -rf "$DATA/icons/Lumen"
 cp -a icons/Lumen "$DATA/icons/"
+# Lets Breeze's own icons (speaker, network, settings...) be found by their exact names.
+IFS=: read -ra DIRS <<< "${XDG_DATA_DIRS:-/usr/local/share:/usr/share}:/usr/share"
+for d in "${DIRS[@]}"; do
+    if [ -d "$d/icons/breeze" ]; then ln -s "$d/icons/breeze" "$DATA/icons/Lumen/breeze"; break; fi
+done
 echo "Lumen files are in place."

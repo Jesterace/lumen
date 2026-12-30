@@ -49,7 +49,8 @@ Then log out and back in, so every app picks up the new look.
 
 ## Using the Shelf
 
-- Drag an app onto it to add a launcher. Right-click a launcher to remove it.
+- Right-click the app list and choose **Edit Shelf Apps…** to rename apps, change their icons, reorder them, and add headers or lines between them.
+- You can also drag an app onto the list to add it, or right-click one to remove it.
 - Click the track to bring its player forward, or click the progress bar to skip.
 - If your Shelf is from before the media controls existed, run `bash update-shelf.sh` once.
 

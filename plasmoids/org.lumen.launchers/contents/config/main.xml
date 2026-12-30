@@ -6,5 +6,7 @@
     <entry name="launchers" type="StringList">
       <default>preferred://filemanager,applications:org.kde.konsole.desktop,preferred://browser,applications:org.kde.kate.desktop,applications:systemsettings.desktop</default>
     </entry>
+    <!-- The edited list, as JSON. Empty until the first change: then title and launchers above are used. -->
+    <entry name="entries" type="String"><default></default></entry>
   </group>
 </kcfg>

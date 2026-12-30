@@ -149,14 +149,25 @@ for n, (m, c, same) in APPS.items():
           + glyph(m, '#ffffff', 5, 5, 12, 1.500), grad('a', 0, 22, mix(c, 255, .15), mix(c, 0, .12)))
     for s in same.split(): link('apps', s, n)
 
+# KDE swaps a missing name for a generic one (audio-volume-high -> audio-x-generic) before it tries the
+# inherited theme. Listing Breeze's folders here too lets its exact names win. install.sh adds the
+# 'breeze' link they go through. Without Breeze the folders are skipped.
+BREEZE = [(f'breeze/{c}/{s}', s, a, b, x, t) for c, x, sizes in (
+    ('actions', 'Actions', ((12,), (16,), (22,), (24,), (32, 32, 256), (48, 48, 256), (64, 32, 256))),
+    ('status', 'Status', ((16,), (22,), (24,), (32,), (64, 22, 256))),
+    ('devices', 'Devices', ((16,), (22,), (32,), (64, 24, 256))),
+    ('applets', 'Status', ((16,), (22, 22, 256), (48, 32, 256), (64, 32, 256), (128, 32, 256), (256, 48, 256))),
+    ('preferences', 'Applications', ((22,), (32, 32, 256))),
+    ('categories', 'Categories', ((22,), (32, 32, 256))),
+) for s, a, b, t in ((z[0], z[1], z[2], 'Scalable') if len(z) == 3 else (z[0], z[0], z[0], 'Fixed') for z in sizes)]
 (T / 'index.theme').write_text("""[Icon Theme]
 Name=Lumen
 Comment=Yellow folders, white pages and coloured app tiles
 Inherits=breeze,hicolor
 Example=folder
 FollowsColorScheme=false
-Directories=64/places,22/places,64/mimetypes,22/mimetypes,apps
+Directories=64/places,22/places,64/mimetypes,22/mimetypes,apps,""" + ','.join(d[0] for d in BREEZE) + """
 
-""" + ''.join(f"[{d}]\nSize={s}\nMinSize={a}\nMaxSize={b}\nContext={c}\nType=Scalable\n\n" for d, s, a, b, c in (
-    ('64/places', 64, 32, 512, 'Places'), ('22/places', 22, 8, 31, 'Places'), ('64/mimetypes', 64, 32, 512, 'MimeTypes'), ('22/mimetypes', 22, 8, 31, 'MimeTypes'), ('apps', 22, 8, 512, 'Applications'))))
+""" + ''.join(f"[{d}]\nSize={s}\nMinSize={a}\nMaxSize={b}\nContext={c}\nType={t}\n\n" for d, s, a, b, c, t in (
+    ('64/places', 64, 32, 512, 'Places', 'Scalable'), ('22/places', 22, 8, 31, 'Places', 'Scalable'), ('64/mimetypes', 64, 32, 512, 'MimeTypes', 'Scalable'), ('22/mimetypes', 22, 8, 31, 'MimeTypes', 'Scalable'), ('apps', 22, 8, 512, 'Applications', 'Scalable'), *BREEZE)))
 files = list(T.rglob('*.svg')); print('built', sum(not f.is_symlink() for f in files), 'drawings,', sum(f.is_symlink() for f in files), 'links')

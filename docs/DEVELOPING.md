@@ -26,5 +26,7 @@ These are edited by hand:
 - Panel templates must never change or remove existing panels.
 - Keep `splitter_width=1` in the Kvantum theme. Dolphin sizes its small status text from it, and larger values cut the text off.
 - The clock looks for the tray's cell in the panel to draw the shared box behind it. If it can't find one, it must fall back to its own box.
+- The app list is saved as JSON in the `entries` setting of `org.lumen.launchers`. While it is empty, the older `title` and `launchers` settings are used, so Shelves from before the editor keep their apps. `entries.js` handles both.
+- KDE replaces a missing icon name with a generic one from the same theme before it looks in Breeze, so `audio-volume-high` turned into the music file icon. The `breeze/` folders in `index.theme`, and the link `install.sh` makes for them, prevent that. `kiconfinder6 <name>` shows which file is used.
 - Keep text contrast at 4.5:1 or better. `build.py` prints a line for any scheme colour that fails.
 - Original artwork only. Don't add logos, names or graphics from other systems.
